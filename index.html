@@ -1,19 +1,15 @@
 <body>
 
-    <!-- 🖱️ CURSOR -->
     <div class="cursor-dot" id="cursor-dot"></div>
 
-    <!-- ✨ PANTALLA DE BIENVENIDA -->
     <div id="splash-screen">
         <div class="splash-content">
-            <!-- src="bienvenida.gif" en local -->
             <img src="https://i.imgur.com/C46Hhk0.gif" alt="Bienvenida Cinnamoroll" class="splash-gif">
             <br>
             <button id="enter-btn">Ingresar</button>
         </div>
     </div>
 
-    <!-- ☁️ FONDO DE NUBES -->
     <div class="kawaii-clouds">
         <div class="cloud c1"></div>
         <div class="cloud c2"></div>
@@ -24,10 +20,8 @@
         <div class="cloud c3" style="top: 15%; animation-delay: 7s; left: -100px;"></div>
     </div>
 
-    <!-- 🖥️ CONTENEDOR PRINCIPAL -->
     <div class="main-container">
         
-        <!-- 🐰 CONEJO DECORATIVO ARRIBA (DIBUJADO EN CÓDIGO) -->
         <div class="cinna-floating-container">
             <svg class="cinna-svg" viewBox="0 0 200 150">
                 <ellipse cx="40" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(-20 40 60)"></ellipse>
@@ -43,14 +37,13 @@
             </svg>
         </div>
 
-        <!-- 1. HEADER (RELOJ Y FECHA) -->
         <div class="header-widget">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <svg width="40" height="30" viewBox="0 0 100 60">
                     <path d="M50 30 L20 10 Q10 5 10 20 Q10 35 20 30 L50 30 L80 30 Q90 35 90 20 Q90 5 80 10 Z" fill="#FFD6E7" stroke="#FFB7D5" stroke-width="3"></path>
                     <circle cx="50" cy="30" r="8" fill="#FFFFFF"></circle>
                 </svg>
-                <div class="clock-display" id="clock">3:12 PM</div>
+                <div class="clock-display" id="clock">00:00 AM</div>
             </div>
             <div class="date-display">
                 <div id="day-name" style="font-size: 1.4rem; color: var(--main-pink);">Jueves</div>
@@ -58,10 +51,8 @@
             </div>
         </div>
 
-        <!-- 2. PERFIL -->
         <div class="profile-section">
             <div class="profile-pic-placeholder">
-                <!-- src="perfil.png" en local -->
                 <img src="perfil.png" alt="Perfil">
             </div>
             
@@ -74,17 +65,11 @@
                 <img src="https://flagsapi.com/CL/flat/64.png" alt="Chile Flag" class="country-flag">
             </div>
             
-            <!-- src="decoracion_perfil.gif" en local -->
             <img src="https://i.imgur.com/B8NvrFs.gif" alt="Decoración Cute" style="width: 200px; margin: 15px 0;">
-
-            <div style="display: flex; gap: 10px; margin-top: auto;">   
-            </div>
         </div>
 
-        <!-- 3. APPS Y WIDGETS -->
         <div style="display: flex; flex-direction: column; gap: 20px;">
             <div class="apps-grid">
-                <!-- BOTÓN: SOBRE MÍ -->
                 <a href="#" class="app-icon" onclick="openModal('modal-about')">
                     <svg class="app-svg" viewBox="0 0 100 100">
                         <rect x="20" y="20" width="60" height="60" rx="15" fill="#FFD6E7"></rect>
@@ -94,30 +79,22 @@
                     <span class="text-bold">Sobre Mí</span>
                 </a>
                 
-                <!-- WIDGET: GALERÍA (GIF Decorativo) -->
                 <div class="widget-container">
-                    <!-- src="galeria_widget.gif" en local -->
                     <img src="https://i.imgur.com/jruWl3C.gif" alt="Widget Galería" class="gif-widget">
                 </div>
 
-                <!-- WIDGET: IMAGEN ABAJO IZQUIERDA -->
                 <div class="widget-container">
-                    <!-- src="sobre_mi.jpg" o "decoracion_1.gif" en local -->
                     <img src="https://i.imgur.com/bLwLXNe.jpeg" alt="Decoración JPG" class="gif-widget">
                 </div>
                 
-                <!-- WIDGET: GIF ABAJO DERECHA -->
                 <div class="widget-container">
-                    <!-- src="decoracion_2.gif" en local -->
                     <img src="https://i.imgur.com/1jP5LaC.gif" alt="Decoración GIF" class="gif-widget">
                 </div>
             </div>
         </div>
 
-        <!-- 4. REPRODUCTOR DE MÚSICA (4 TRACKS) -->
         <div class="music-player">
-            <!-- Añadido autoplay para intento inicial -->
-            <audio id="audio-player" autoplay="" src="cancion1.mp3"></audio>
+            <audio id="audio-player" src="cancion1.mp3"></audio>
 
             <div class="equalizer-cover paused" id="equalizer">
                 <div class="eq-bar"></div>
@@ -142,38 +119,33 @@
             </div>
         </div>
 
-        <!-- ✏️ FIRMA AL PIE DE PÁGINA -->
         <div class="footer-copyright">
             ©2026 Eam96 Xatspace Design
         </div>
 
     </div>
 
-    <!-- 🌟 VENTANA MODAL: SOBRE MÍ -->
     <div id="modal-about" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
             <h2 style="color: var(--text-color);">✨ Sobre Mí ✨</h2>
             
-            <!-- Círculo de imagen de perfil añadido -->
             <div class="profile-pic-placeholder" style="margin: 0 auto 15px auto;">
-                <img src="profile.jpg" alt="Foto de Perfil">
+                <img src="perfil.png" alt="Foto de Perfil">
             </div>
 
-            <img src="https://media.tenor.com/d_F0q10yKqEAAAAi/cinnamoroll.gif" style="width: 100px;">
+            <img src="https://media.tenor.com/d_F0q10yKqEAAAAi/cinnamoroll.gif" style="width: 100px;" alt="Cinna">
             <p style="color: #888; line-height: 1.6;">
                 Soy tranquila, sensible y me gustan los espacios que transmiten calma. Disfruto los detalles simples.
                 <br><br>
                 Lo que más amo son las cosas simples que te hacen sentir mucho.<br>
-                Momentos que te llenan de calma o felicidad , gestos sinceros y cercanos. <br>
+                Momentos que te llenan de calma o felicidad, gestos sinceros y cercanos. <br>
                 Pequeñas cosas que tienen significado.
             </p>
         </div>
     </div>
 
-    <!-- 🌟 SCRIPTS -->
     <script>
-        // --- CONFIGURACIÓN DEL CURSOR Y EFECTOS ---
         const cursorDot = document.getElementById("cursor-dot");
         const splashScreen = document.getElementById("splash-screen");
         const enterBtn = document.getElementById("enter-btn");
@@ -181,7 +153,6 @@
         enterBtn.addEventListener("click", () => {
             splashScreen.style.opacity = "0";
             splashScreen.style.visibility = "hidden";
-            // Activado: Iniciar música al hacer click (Interacción válida)
             playMusic(); 
         });
 
@@ -198,10 +169,8 @@
                 const star = document.createElement("div");
                 star.classList.add("star-particle");
                 star.innerHTML = "★";
-                const randomX = x + (Math.random() - 0.5) * 10;
-                const randomY = y + (Math.random() - 0.5) * 10;
-                star.style.left = `${randomX}px`;
-                star.style.top = `${randomY}px`;
+                star.style.left = `${x + (Math.random() - 0.5) * 10}px`;
+                star.style.top = `${y + (Math.random() - 0.5) * 10}px`;
                 const colors = ['#FFD6E7', '#E0F7FA', '#FFF9C4', '#FFB7D5'];
                 star.style.color = colors[Math.floor(Math.random() * colors.length)];
                 document.body.appendChild(star);
@@ -209,205 +178,82 @@
             }
         }
 
-        document.querySelectorAll('a, button, .control-btn').forEach(el => {
-            el.addEventListener('mouseenter', () => cursorDot.style.transform = 'translate(-50%, -50%) scale(1.5)');
-            el.addEventListener('mouseleave', () => cursorDot.style.transform = 'translate(-50%, -50%) scale(1)');
-        });
-
-        // --- CONFIGURACIÓN DEL RELOJ Y FECHA ---
         function updateClock() {
             const now = new Date();
             let hours = now.getHours();
             const ampm = hours >= 12 ? 'PM' : 'AM';
-            
-            hours = hours % 12;
-            hours = hours ? hours : 12; 
-            
+            hours = hours % 12 || 12;
             const minutes = String(now.getMinutes()).padStart(2, '0');
-            const timeString = `${hours}:${minutes} ${ampm}`;
-            
-            document.getElementById('clock').textContent = timeString;
+            document.getElementById('clock').textContent = `${hours}:${minutes} ${ampm}`;
             
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const dateString = now.toLocaleDateString('es-ES', options);
-            
-            const parts = dateString.split(','); 
-            if(parts.length > 0) {
-                const dayName = parts[0].trim();
-                document.getElementById('day-name').textContent = dayName.charAt(0).toUpperCase() + dayName.slice(1);
-                
-                if(parts.length > 1) {
-                    document.getElementById('date-full').textContent = parts.slice(1).join(',').trim();
-                } else {
-                    document.getElementById('date-full').textContent = dateString;
-                }
+            const dateParts = now.toLocaleDateString('es-ES', options).split(',');
+            if(dateParts.length > 0) {
+                document.getElementById('day-name').textContent = dateParts[0].charAt(0).toUpperCase() + dateParts[0].slice(1);
+                document.getElementById('date-full').textContent = dateParts[1] ? dateParts[1].trim() : dateParts[0];
             }
         }
         setInterval(updateClock, 1000);
         updateClock();
 
-        // --- CONFIGURACIÓN DEL REPRODUCTOR DE MÚSICA (4 TRACKS) ---
         const playlist = [
-            {
-                title: "I Love You",
-                artist: "Billie Eilish",
-                file: "cancion1.mp3"
-            },
-            {
-                title: "BLUE",
-                artist: "Billie Eilish",
-                file: "cancion2.mp3"
-            },
-            {
-                title: "Birds of a Feather",
-                artist: "Billie Eilish",
-                file: "cancion3.mp3"
-            },
-            {
-                title: "Lovely",
-                artist: "Billie Eilish",
-                file: "cancion4.mp3"
-            }
+            { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
+            { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
+            { title: "Birds of a Feather", artist: "Billie Eilish", file: "cancion3.mp3" },
+            { title: "Lovely", artist: "Billie Eilish", file: "cancion4.mp3" }
         ];
 
         let currentTrackIndex = 0;
         const audio = document.getElementById('audio-player');
         const playBtn = document.getElementById('play-btn');
-        const prevBtn = document.getElementById('prev-btn');
-        const nextBtn = document.getElementById('next-btn');
-        const trackTitle = document.getElementById('track-title');
-        const trackArtist = document.getElementById('track-artist');
         const equalizer = document.getElementById('equalizer');
-        const volumeSlider = document.getElementById('volume-slider');
         let isPlaying = false;
 
         function loadTrack(index) {
             const track = playlist[index];
-             audio.src = track.file; 
-             // Si usas enlaces online de prueba, descomenta y usa: audio.src = "URL";
-
-            trackTitle.textContent = track.title;
-            trackArtist.textContent = track.artist;
+            audio.src = track.file;
+            document.getElementById('track-title').textContent = track.title;
+            document.getElementById('track-artist').textContent = track.artist;
         }
 
-        // --- FUERZA BRUTA DE AUTOPLAY (Móviles) ---
-        const tryPlay = () => {
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    isPlaying = true;
-                    playBtn.textContent = '⏸';
-                    equalizer.classList.remove('paused');
-                    equalizer.classList.add('playing');
-                }).catch(e => {
-                    console.log("Esperando interacción para audio...");
-                });
-            }
-        };
-
         function playMusic() {
-            tryPlay();
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.textContent = '⏸';
+                equalizer.classList.replace('paused', 'playing');
+            }).catch(e => console.log("Interacción requerida"));
         }
 
         function pauseMusic() {
             audio.pause();
             isPlaying = false;
             playBtn.textContent = '▶';
-            equalizer.classList.remove('playing');
-            equalizer.classList.add('paused');
+            equalizer.classList.replace('playing', 'paused');
         }
 
-        function nextTrack() {
-            currentTrackIndex++;
-            if (currentTrackIndex >= playlist.length) {
-                currentTrackIndex = 0; 
-            }
+        playBtn.addEventListener('click', () => isPlaying ? pauseMusic() : playMusic());
+        document.getElementById('next-btn').addEventListener('click', () => {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
             loadTrack(currentTrackIndex);
-            playMusic(); // Fuerza play al cambiar
-        }
-
-        function prevTrack() {
-            currentTrackIndex--;
-            if (currentTrackIndex < 0) {
-                currentTrackIndex = playlist.length - 1; 
-            }
+            playMusic();
+        });
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
             loadTrack(currentTrackIndex);
-            playMusic(); // Fuerza play al cambiar
-        }
-
-        playBtn.addEventListener('click', () => {
-            if (isPlaying) pauseMusic();
-            else playMusic();
+            playMusic();
         });
 
-        nextBtn.addEventListener('click', nextTrack);
-        prevBtn.addEventListener('click', prevTrack);
-
-        volumeSlider.addEventListener('input', (e) => {
-            audio.volume = e.target.value;
-        });
-
-        // Carga inicial
+        document.getElementById('volume-slider').addEventListener('input', (e) => audio.volume = e.target.value);
         loadTrack(currentTrackIndex);
-        
-        // Intento 1: Al cargar
-        tryPlay();
 
-        // Intento 2: Desbloqueo silencioso al primer toque en cualquier parte
-        const unlockAudio = () => {
-            if(!isPlaying) {
-                tryPlay();
-            }
-            // Limpieza de eventos una vez activado
-            ['click', 'touchstart', 'keydown'].forEach(evt => 
-                document.removeEventListener(evt, unlockAudio)
-            );
-        };
+        function openModal(id) { document.getElementById(id).classList.add('modal-active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('modal-active'); }
 
-        // Escuchar en todo el documento para desbloquear el audio
-        ['click', 'touchstart', 'keydown'].forEach(evt => 
-            document.addEventListener(evt, unlockAudio)
-        );
-
-
-        // --- VENTANAS MODALES ---
-        function openModal(id) {
-            document.getElementById(id).classList.add('modal-active');
-        }
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('modal-active');
-        }
-
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if(e.target === overlay) {
-                    overlay.classList.remove('modal-active');
-                }
-            });
-        });
-
-        // --- 🛡️ SEGURIDAD: BLOQUEO DE CLICK DERECHO ---
-        document.addEventListener('contextmenu', (e) => {
-            e.preventDefault(); 
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (
-                e.key === 'F12' || 
-                (e.ctrlKey && e.shiftKey && e.key === 'I') || 
-                (e.ctrlKey && e.shiftKey && e.key === 'J') || 
-                (e.ctrlKey && e.key === 'u')
-            ) {
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key.toLowerCase() === 'u')) {
                 e.preventDefault();
             }
         });
-
     </script>
-
-
-
-
-
-
-
-<div class="region-selector-container" style="position: fixed; top: 0px; left: 0px; width: 100vw; height: 100vh; z-index: 2147483645; display: none;"></div></body>
+</body>
