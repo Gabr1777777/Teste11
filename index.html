@@ -23,8 +23,33 @@
             background-repeat: no-repeat;
             overflow-x: hidden;
             cursor: none;
+            /* BLOQUEIO DE SELEÇÃO */
             user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
         }
+
+        /* --- ALERTA DE SEGURANÇA --- */
+        #security-alert {
+            position: fixed;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--main-pink);
+            color: #555;
+            padding: 10px 25px;
+            border-radius: 20px 20px 0 0;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 10000;
+            transition: bottom 0.5s ease;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border: 1px solid white;
+            border-bottom: none;
+            pointer-events: none;
+        }
+        #security-alert.show { bottom: 0; }
 
         /* --- CURSOR & ESTRELAS --- */
         .cursor-dot {
@@ -177,7 +202,9 @@
         .footer-copyright { margin-top: 20px; font-size: 0.7rem; color: #999; }
     </style>
 </head>
-<body>
+<body ondragstart="return false">
+
+    <div id="security-alert">Copyright - Acesso Proibido</div>
 
     <div class="cursor-dot" id="cursor-dot"></div>
 
@@ -192,14 +219,14 @@
     <div class="main-container">
         <div class="profile-section">
             <div class="profile-pic-placeholder">
-                <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil">
+                <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil" ondragstart="return false">
             </div>
             <h2 style="color: #555; margin: 10px 0 5px 0;">Name</h2>
             <p style="color: #888; margin: 0;">
                 ID: 123456
                 <img src="https://flagsapi.com/BR/flat/64.png" alt="Brasil" class="country-flag">
             </p>
-            <img src="https://i.imgur.com/xeDEEso.gif" style="width: 120px; height: 120px; margin: 10px 0;">
+            <img src="https://i.imgur.com/xeDEEso.gif" style="width: 120px; height: 120px; margin: 10px 0;" ondragstart="return false">
         </div>
 
         <div class="apps-grid">
@@ -209,11 +236,11 @@
             </div>
 
             <a class="app-icon" onclick="openModal('modal-about')">
-                <img src="https://i.imgur.com/ZkoL5We.png" class="sobre-mim-img" alt="Sobre Mim">
+                <img src="https://i.imgur.com/ZkoL5We.png" class="sobre-mim-img" alt="Sobre Mim" ondragstart="return false">
             </a>
             
             <div class="app-icon" onclick="openModal('modal-gallery')">
-                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gif-widget">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gif-widget" ondragstart="return false">
             </div>
         </div>
 
@@ -221,8 +248,8 @@
             <div class="equalizer-cover" id="equalizer">
                 <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
             </div>
-            <div id="track-title" style="font-weight: bold;">Carregando...</div>
-            <div id="track-artist" style="font-size: 0.8rem; color: #888;">...</div>
+            <div id="track-title" style="font-weight: bold; font-size: 0.9rem;">Carregando...</div>
+            <div id="track-artist" style="font-size: 0.8rem; color: #888; display: none;">...</div>
             <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" style="width: 100px; margin: 10px 0;">
             <div class="controls">
                 <span id="prev-btn" style="cursor:pointer; font-size: 1.2rem;">⏮</span>
@@ -239,7 +266,7 @@
         <div class="modal-box">
             <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
             <h3 style="color: var(--text-color);">✨ Sobre Mim ✨</h3>
-            <img src="https://i.imgur.com/8WljPtb.png" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px;">
+            <img src="https://i.imgur.com/8WljPtb.png" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px;" ondragstart="return false">
             <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
                 Soy tranquila, sensible y me gustan os espaços que transmitem calma. Disfruto os detalhes simples.
             </p>
@@ -252,7 +279,7 @@
             <h3 style="color: var(--text-color);">🌸 Minha Galeria 🌸</h3>
             <div class="gallery-container">
                 <button class="nav-btn prev-gallery" onclick="mudarSlide(-1)">❮</button>
-                <img id="gallery-img" src="" class="gallery-img">
+                <img id="gallery-img" src="" class="gallery-img" ondragstart="return false">
                 <button class="nav-btn next-gallery" onclick="mudarSlide(1)">❯</button>
             </div>
             <p id="gallery-counter" style="font-size: 0.8rem; color: #888; margin-top: 10px;"></p>
@@ -260,78 +287,41 @@
     </div>
 
     <script>
-        const galeriaFotos = [
-            "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
-            "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
-            "https://i.imgur.com/0h6IQIZ.jpeg"
-        ];
-        let fotoAtual = 0;
-
-        function carregarSlide() {
-            const imgElem = document.getElementById('gallery-img');
-            if (imgElem) {
-                imgElem.src = galeriaFotos[fotoAtual];
-                document.getElementById('gallery-counter').textContent = `Foto ${fotoAtual + 1} de ${galeriaFotos.length}`;
+        // --- FUNÇÃO DO ALERTA ---
+        function showSecurityAlert() {
+            const alert = document.getElementById('security-alert');
+            if (alert) {
+                alert.classList.add('show');
+                setTimeout(() => {
+                    alert.classList.remove('show');
+                }, 2000);
             }
         }
 
-        function mudarSlide(direcao) {
-            fotoAtual += direcao;
-            if (fotoAtual >= galeriaFotos.length) fotoAtual = 0;
-            if (fotoAtual < 0) fotoAtual = galeriaFotos.length - 1;
-            carregarSlide();
-        }
-        carregarSlide();
+        // --- BLOQUEIOS DE SEGURANÇA ---
+        document.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            showSecurityAlert();
+        });
 
-        function updateTime() {
-            const clockElem = document.getElementById('clock-display');
-            const dateElem = document.getElementById('date-full');
-            if (clockElem && dateElem) {
-                const now = new Date();
-                clockElem.textContent = now.toLocaleTimeString('pt-BR');
-                dateElem.textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-            }
-        }
-        setInterval(updateTime, 1000); updateTime();
-
-        const cursor = document.getElementById("cursor-dot");
-        document.addEventListener("mousemove", (e) => {
-            if (cursor) {
-                cursor.style.left = e.clientX + "px";
-                cursor.style.top = e.clientY + "px";
-                if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || 
+                (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+                showSecurityAlert();
             }
         });
 
-        function createStar(x, y) {
-            const star = document.createElement("div");
-            star.className = "star-particle";
-            star.innerHTML = "★";
-            star.style.left = x + "px";
-            star.style.top = y + "px";
-            star.style.color = ['#FFD6E7', '#E0F7FA', '#FFF9C4'][Math.floor(Math.random()*3)];
-            document.body.appendChild(star);
-            setTimeout(() => star.remove(), 1000);
-        }
-
-        const enterBtn = document.getElementById("enter-btn");
-        const splashScreen = document.getElementById("splash-screen");
-        if (enterBtn && splashScreen) {
-            enterBtn.addEventListener("click", () => {
-                splashScreen.style.opacity = "0";
-                setTimeout(() => {
-                    splashScreen.style.display = "none";
-                    playTrack();
-                }, 500);
-            });
-        }
-
+        // --- PLAYLIST ATUALIZADA ---
         const playlist = [
-            { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
-            { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
-            { title: "Birds of a Feather", artist: "Billie Eilish", file: "cancion3.mp3" },
-            { title: "Lovely", artist: "Billie Eilish", file: "cancion4.mp3" }
+            { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
+            { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
+            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
+            { name: "The Sound of Silence – Rising to the Night", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
+            { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
         ];
+
         let idx = 0;
         const audio = document.getElementById('audio-player');
         const playBtn = document.getElementById('play-btn');
@@ -339,11 +329,11 @@
 
         function load(i) {
             if (audio) {
-                audio.src = playlist[i].file;
-                document.getElementById('track-title').textContent = playlist[i].title;
-                document.getElementById('track-artist').textContent = playlist[i].artist;
+                audio.src = playlist[i].url;
+                document.getElementById('track-title').textContent = playlist[i].name;
             }
         }
+
         function playTrack() { 
             if (audio) {
                 audio.play().then(() => {
@@ -375,21 +365,63 @@
         
         load(idx);
 
-        function openModal(id) { 
-            const modal = document.getElementById(id);
-            if (modal) modal.classList.add('modal-active'); 
+        // --- GALERIA E RELÓGIO ---
+        const galeriaFotos = ["https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg"];
+        let fotoAtual = 0;
+        function carregarSlide() {
+            const imgElem = document.getElementById('gallery-img');
+            if (imgElem) {
+                imgElem.src = galeriaFotos[fotoAtual];
+                document.getElementById('gallery-counter').textContent = `Foto ${fotoAtual + 1} de ${galeriaFotos.length}`;
+            }
         }
-        function closeModal(id) { 
-            const modal = document.getElementById(id);
-            if (modal) modal.classList.remove('modal-active'); 
+        function mudarSlide(direcao) {
+            fotoAtual += direcao;
+            if (fotoAtual >= galeriaFotos.length) fotoAtual = 0;
+            if (fotoAtual < 0) fotoAtual = galeriaFotos.length - 1;
+            carregarSlide();
         }
+        carregarSlide();
 
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
-                e.preventDefault();
+        function updateTime() {
+            const clockElem = document.getElementById('clock-display');
+            const dateElem = document.getElementById('date-full');
+            if (clockElem && dateElem) {
+                const now = new Date();
+                clockElem.textContent = now.toLocaleTimeString('pt-BR');
+                dateElem.textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+        }
+        setInterval(updateTime, 1000); updateTime();
+
+        // --- CURSOR E SPLASH ---
+        const cursor = document.getElementById("cursor-dot");
+        document.addEventListener("mousemove", (e) => {
+            if (cursor) {
+                cursor.style.left = e.clientX + "px";
+                cursor.style.top = e.clientY + "px";
+                if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
             }
         });
+        function createStar(x, y) {
+            const star = document.createElement("div");
+            star.className = "star-particle";
+            star.innerHTML = "★";
+            star.style.left = x + "px"; star.style.top = y + "px";
+            star.style.color = ['#FFD6E7', '#E0F7FA', '#FFF9C4'][Math.floor(Math.random()*3)];
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 1000);
+        }
+        const enterBtn = document.getElementById("enter-btn");
+        const splashScreen = document.getElementById("splash-screen");
+        if (enterBtn && splashScreen) {
+            enterBtn.addEventListener("click", () => {
+                splashScreen.style.opacity = "0";
+                setTimeout(() => { splashScreen.style.display = "none"; playTrack(); }, 500);
+            });
+        }
+        function openModal(id) { const modal = document.getElementById(id); if (modal) modal.classList.add('modal-active'); }
+        function closeModal(id) { const modal = document.getElementById(id); if (modal) modal.classList.remove('modal-active'); }
     </script>
 </body>
 </html>
