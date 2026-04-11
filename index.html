@@ -88,19 +88,19 @@
             border: 2px solid white;
         }
 
-        /* --- CINNAMOROLL SVG --- */
-        .cinna-floating-container { margin-bottom: -20px; }
-        .cinna-svg { width: 150px; height: auto; }
+        /* REMOVIDO: Estilos do cinna-floating-container e cinna-svg */
 
         /* --- BANDEIRA --- */
         .country-flag { width: 25px; border-radius: 3px; display: block; margin: 8px auto 0 auto; }
 
-        /* --- PROFILE SECTION (ALTERADO: BRANCO 50% TRANSPARENTE) --- */
+        /* --- PROFILE SECTION --- */
         .profile-section {
             background: rgba(255, 255, 255, 0.5);
             padding: 20px;
             border-radius: 25px;
             margin-bottom: 20px;
+            /* Ajuste rigoroso de margem superior após remoção do SVG */
+            margin-top: 20px; 
         }
         .profile-pic-placeholder img {
             width: 120px;
@@ -118,9 +118,8 @@
             margin: 20px 0;
         }
         
-        /* Estilo para o widget de Data/Hora acima do botão */
         .time-date-widget {
-            grid-column: span 2; /* Ocupa a largura total acima dos botões */
+            grid-column: span 2; 
             color: #000000;
             font-weight: bold;
             padding: 10px;
@@ -194,19 +193,6 @@
     </div>
 
     <div class="main-container">
-        <div class="cinna-floating-container">
-            <svg class="cinna-svg" viewBox="0 0 200 150">
-                <ellipse cx="40" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(-20 40 60)"></ellipse>
-                <ellipse cx="160" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(20 160 60)"></ellipse>
-                <ellipse cx="100" cy="80" rx="70" ry="50" fill="#FFFFFF"></ellipse>
-                <circle cx="75" cy="80" r="5" fill="#4DD0E1"></circle>
-                <circle cx="125" cy="80" r="5" fill="#4DD0E1"></circle>
-                <ellipse cx="65" cy="90" rx="8" ry="5" fill="#FFD6E7" opacity="0.6"></ellipse>
-                <ellipse cx="135" cy="90" rx="8" ry="5" fill="#FFD6E7" opacity="0.6"></ellipse>
-                <path d="M90 90 Q100 98 110 90" stroke="#4DD0E1" stroke-width="3" fill="none" stroke-linecap="round"></path>
-            </svg>
-        </div>
-
         <div class="profile-section">
             <div class="profile-pic-placeholder">
                 <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil">
@@ -277,7 +263,6 @@
     </div>
 
     <script>
-        // --- CONFIGURAÇÃO DA GALERIA ---
         const galeriaFotos = [
             "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
             "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
@@ -286,8 +271,11 @@
         let fotoAtual = 0;
 
         function carregarSlide() {
-            document.getElementById('gallery-img').src = galeriaFotos[fotoAtual];
-            document.getElementById('gallery-counter').textContent = `Foto ${fotoAtual + 1} de ${galeriaFotos.length}`;
+            const imgElem = document.getElementById('gallery-img');
+            if (imgElem) {
+                imgElem.src = galeriaFotos[fotoAtual];
+                document.getElementById('gallery-counter').textContent = `Foto ${fotoAtual + 1} de ${galeriaFotos.length}`;
+            }
         }
 
         function mudarSlide(direcao) {
@@ -298,20 +286,24 @@
         }
         carregarSlide();
 
-        // --- DATA E HORA ---
         function updateTime() {
-            const now = new Date();
-            document.getElementById('clock-display').textContent = now.toLocaleTimeString('pt-BR');
-            document.getElementById('date-full').textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+            const clockElem = document.getElementById('clock-display');
+            const dateElem = document.getElementById('date-full');
+            if (clockElem && dateElem) {
+                const now = new Date();
+                clockElem.textContent = now.toLocaleTimeString('pt-BR');
+                dateElem.textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
         }
         setInterval(updateTime, 1000); updateTime();
 
-        // --- CURSOR ---
         const cursor = document.getElementById("cursor-dot");
         document.addEventListener("mousemove", (e) => {
-            cursor.style.left = e.clientX + "px";
-            cursor.style.top = e.clientY + "px";
-            if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
+            if (cursor) {
+                cursor.style.left = e.clientX + "px";
+                cursor.style.top = e.clientY + "px";
+                if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
+            }
         });
 
         function createStar(x, y) {
@@ -325,16 +317,18 @@
             setTimeout(() => star.remove(), 1000);
         }
 
-        // --- SPLASH ---
-        document.getElementById("enter-btn").addEventListener("click", () => {
-            document.getElementById("splash-screen").style.opacity = "0";
-            setTimeout(() => {
-                document.getElementById("splash-screen").style.display = "none";
-                playTrack();
-            }, 500);
-        });
+        const enterBtn = document.getElementById("enter-btn");
+        const splashScreen = document.getElementById("splash-screen");
+        if (enterBtn && splashScreen) {
+            enterBtn.addEventListener("click", () => {
+                splashScreen.style.opacity = "0";
+                setTimeout(() => {
+                    splashScreen.style.display = "none";
+                    playTrack();
+                }, 500);
+            });
+        }
 
-        // --- PLAYER ---
         const playlist = [
             { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
             { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
@@ -347,30 +341,51 @@
         const equalizer = document.getElementById('equalizer');
 
         function load(i) {
-            audio.src = playlist[i].file;
-            document.getElementById('track-title').textContent = playlist[i].title;
-            document.getElementById('track-artist').textContent = playlist[i].artist;
+            if (audio) {
+                audio.src = playlist[i].file;
+                document.getElementById('track-title').textContent = playlist[i].title;
+                document.getElementById('track-artist').textContent = playlist[i].artist;
+            }
         }
         function playTrack() { 
-            audio.play().then(() => {
-                playBtn.textContent = '⏸';
-                equalizer.classList.add('playing');
-            }).catch(() => {});
+            if (audio) {
+                audio.play().then(() => {
+                    if (playBtn) playBtn.textContent = '⏸';
+                    if (equalizer) equalizer.classList.add('playing');
+                }).catch(() => {});
+            }
         }
 
-        playBtn.addEventListener('click', () => {
-            if(audio.paused) playTrack();
-            else { audio.pause(); playBtn.textContent = '▶'; equalizer.classList.remove('playing'); }
-        });
+        if (playBtn) {
+            playBtn.addEventListener('click', () => {
+                if(!audio) return;
+                if(audio.paused) playTrack();
+                else { 
+                    audio.pause(); 
+                    playBtn.textContent = '▶'; 
+                    if (equalizer) equalizer.classList.remove('playing'); 
+                }
+            });
+        }
 
-        document.getElementById('next-btn').addEventListener('click', () => { idx = (idx+1)%playlist.length; load(idx); playTrack(); });
-        document.getElementById('prev-btn').addEventListener('click', () => { idx = (idx-1+playlist.length)%playlist.length; load(idx); playTrack(); });
-        document.getElementById('volume-slider').addEventListener('input', (e) => audio.volume = e.target.value);
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx+1)%playlist.length; load(idx); playTrack(); });
+        if (prevBtn) prevBtn.addEventListener('click', () => { idx = (idx-1+playlist.length)%playlist.length; load(idx); playTrack(); });
+        
+        const volumeSlider = document.getElementById('volume-slider');
+        if (volumeSlider) volumeSlider.addEventListener('input', (e) => { if(audio) audio.volume = e.target.value; });
         
         load(idx);
 
-        function openModal(id) { document.getElementById(id).classList.add('modal-active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('modal-active'); }
+        function openModal(id) { 
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('modal-active'); 
+        }
+        function closeModal(id) { 
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('modal-active'); 
+        }
 
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
