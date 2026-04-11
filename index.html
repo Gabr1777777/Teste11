@@ -22,7 +22,7 @@
             user-select: none;
         }
 
-        /* --- CURSOR & RASTRO --- */
+        /* --- CURSOR & ESTRELAS --- */
         .cursor-dot {
             width: 10px;
             height: 10px;
@@ -46,7 +46,7 @@
             to { opacity: 0; transform: translateY(20px) scale(0.5); }
         }
 
-        /* --- NUVENS DE FUNDO --- */
+        /* --- NUVENS --- */
         .kawaii-clouds { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
         .cloud {
             position: absolute;
@@ -108,9 +108,24 @@
             border: 2px solid white;
         }
 
-        /* --- HEADER & CLOCK --- */
-        .header-widget { margin-bottom: 20px; }
-        .clock-display { font-size: 2rem; font-weight: bold; color: var(--text-color); }
+        /* --- CINNAMOROLL SVG --- */
+        .cinna-floating-container { margin-bottom: -20px; }
+        .cinna-svg { width: 150px; height: auto; }
+
+        /* --- HEADER --- */
+        .clock-display { font-size: 2.2rem; font-weight: bold; color: var(--text-color); }
+        .date-display { margin-bottom: 20px; }
+
+        /* --- STATUS & BANDEIRA --- */
+        .online-status-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .status-dot { width: 10px; height: 10px; background: #4caf50; border-radius: 50%; box-shadow: 0 0 5px #4caf50; }
+        .country-flag { width: 25px; border-radius: 3px; }
 
         /* --- PROFILE --- */
         .profile-pic-placeholder img {
@@ -121,7 +136,7 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        /* --- APPS GRID & WIDGETS --- */
+        /* --- APPS GRID --- */
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -135,10 +150,6 @@
             text-decoration: none;
             color: var(--text-color);
             transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
         }
         .app-icon:hover { transform: scale(1.05); }
         .gif-widget { width: 100%; border-radius: 15px; }
@@ -168,7 +179,7 @@
         .modal-active { display: flex; }
         .modal-box { background: white; padding: 25px; border-radius: 20px; width: 80%; max-width: 400px; position: relative; text-align: center; }
         .modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; }
-
+        .footer-copyright { margin-top: 20px; font-size: 0.7rem; color: #999; }
     </style>
 </head>
 <body>
@@ -177,33 +188,54 @@
 
     <div class="kawaii-clouds">
         <div class="cloud" style="top: 10%; animation-delay: 0s;"></div>
-        <div class="cloud" style="top: 30%; animation-delay: 5s;"></div>
-        <div class="cloud" style="top: 60%; animation-delay: 10s;"></div>
-        <div class="cloud" style="top: 80%; animation-delay: 15s;"></div>
+        <div class="cloud" style="top: 40%; animation-delay: 7s;"></div>
+        <div class="cloud" style="top: 70%; animation-delay: 12s;"></div>
     </div>
 
     <div id="splash-screen">
         <div class="splash-content">
             <img src="https://i.imgur.com/C46Hhk0.gif" class="splash-gif">
             <br>
-            <button id="enter-btn">ENTRAR</button>
+            <button id="enter-btn">INGRESSAR</button>
         </div>
     </div>
 
     <div class="main-container">
+        <div class="cinna-floating-container">
+            <svg class="cinna-svg" viewBox="0 0 200 150">
+                <ellipse cx="40" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(-20 40 60)"></ellipse>
+                <ellipse cx="160" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(20 160 60)"></ellipse>
+                <ellipse cx="100" cy="80" rx="70" ry="50" fill="#FFFFFF"></ellipse>
+                <circle cx="75" cy="80" r="5" fill="#4DD0E1"></circle>
+                <circle cx="125" cy="80" r="5" fill="#4DD0E1"></circle>
+                <ellipse cx="65" cy="90" rx="8" ry="5" fill="#FFD6E7" opacity="0.6"></ellipse>
+                <ellipse cx="135" cy="90" rx="8" ry="5" fill="#FFD6E7" opacity="0.6"></ellipse>
+                <path d="M90 90 Q100 98 110 90" stroke="#4DD0E1" stroke-width="3" fill="none" stroke-linecap="round"></path>
+            </svg>
+        </div>
+
         <div class="header-widget">
             <div class="clock-display" id="clock">00:00 AM</div>
-            <div id="day-name" style="color: #FFB7D5; font-weight: bold;">...</div>
-            <div id="date-full" style="color: #bbb; font-size: 0.8rem;">...</div>
+            <div class="date-display">
+                <div id="day-name" style="color: var(--main-pink); font-weight: bold; font-size: 1.2rem;">...</div>
+                <div id="date-full" style="color: #bbb; font-size: 0.8rem;">...</div>
+            </div>
         </div>
 
         <div class="profile-section">
             <div class="profile-pic-placeholder">
                 <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil">
             </div>
-            <h2 style="color: #555;">Name</h2>
-            <p style="color: #888;">ID: 123456</p>
-            <img src="https://i.imgur.com/B8NvrFs.gif" style="width: 150px;">
+            <h2 style="color: #555; margin: 10px 0 5px 0;">Lita</h2>
+            <p style="color: #888; margin: 0;">ID: 181818</p>
+            
+            <div class="online-status-container">
+                <div class="status-dot"></div>
+                <span style="color: #666; font-size: 0.9rem;">On-line</span>
+                <img src="https://flagsapi.com/CL/flat/64.png" alt="Chile" class="country-flag">
+            </div>
+
+            <img src="https://i.imgur.com/B8NvrFs.gif" style="width: 150px; margin: 10px 0;">
         </div>
 
         <div class="apps-grid">
@@ -235,17 +267,21 @@
             </div>
             <audio id="audio-player"></audio>
         </div>
+
+        <div class="footer-copyright">©2026 Eam96 Xatspace Design</div>
     </div>
 
     <div id="modal-about" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
-            <h3 style="color: var(--text-color);">❤ Sobre Mim ❤</h3>
-            <img src="https://media.tenor.com/d_F0q10yKqEAAAAi/cinnamoroll.gif" style="width: 80px; margin-bottom: 10px;">
-            <p style="color: #666; font-size: 0.9rem; line-height: 1.5;">
-                Mesmo quando tudo parece desabar, cabe a mim decidir entre rir ou chorar, ir ou ficar, desistir ou lutar.
+            <h3 style="color: var(--text-color);">✨ Sobre Mim ✨</h3>
+            <div class="profile-pic-placeholder" style="margin-bottom: 10px;">
+                <img src="https://i.imgur.com/8WljPtb.png" style="width: 80px; height: 80px;">
+            </div>
+            <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
+                Soy tranquila, sensible y me gustan los espacios que transmiten calma. Disfruto los detalles simples.
                 <br><br>
-                Sou tranquila, sensível e gosto de espaços que transmitem calma.
+                Lo que más amo son las cosas simples que te hacen sentir mucho. Momentos que te llenan de calma o felicidad.
             </p>
         </div>
     </div>
@@ -255,20 +291,18 @@
         document.addEventListener("mousemove", (e) => {
             cursor.style.left = e.clientX + "px";
             cursor.style.top = e.clientY + "px";
-            createStar(e.clientX, e.clientY);
+            if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
         });
 
         function createStar(x, y) {
-            if(Math.random() > 0.9) {
-                const star = document.createElement("div");
-                star.className = "star-particle";
-                star.innerHTML = "★";
-                star.style.left = x + "px";
-                star.style.top = y + "px";
-                star.style.color = ['#FFD6E7', '#E0F7FA', '#FFF9C4'][Math.floor(Math.random()*3)];
-                document.body.appendChild(star);
-                setTimeout(() => star.remove(), 1000);
-            }
+            const star = document.createElement("div");
+            star.className = "star-particle";
+            star.innerHTML = "★";
+            star.style.left = x + "px";
+            star.style.top = y + "px";
+            star.style.color = ['#FFD6E7', '#E0F7FA', '#FFF9C4'][Math.floor(Math.random()*3)];
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 1000);
         }
 
         document.getElementById("enter-btn").addEventListener("click", () => {
@@ -282,8 +316,8 @@
         function updateTime() {
             const now = new Date();
             document.getElementById('clock').textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-            const dayName = now.toLocaleDateString('pt-BR', { weekday: 'long' });
-            document.getElementById('day-name').textContent = dayName.charAt(0).toUpperCase() + dayName.slice(1);
+            const day = now.toLocaleDateString('pt-BR', { weekday: 'long' });
+            document.getElementById('day-name').textContent = day.charAt(0).toUpperCase() + day.slice(1);
             document.getElementById('date-full').textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
         }
         setInterval(updateTime, 1000); updateTime();
@@ -325,7 +359,6 @@
         function openModal(id) { document.getElementById(id).classList.add('modal-active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('modal-active'); }
 
-        /* SEGURANÇA */
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
             if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
