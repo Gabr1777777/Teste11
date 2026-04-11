@@ -113,7 +113,6 @@
         .cinna-svg { width: 150px; height: auto; }
 
         /* --- HEADER --- */
-        .clock-display { font-size: 2.2rem; font-weight: bold; color: var(--text-color); }
         .date-display { margin-bottom: 20px; }
 
         /* --- STATUS & BANDEIRA --- */
@@ -125,7 +124,8 @@
             margin: 10px 0;
         }
         .status-dot { width: 10px; height: 10px; background: #4caf50; border-radius: 50%; box-shadow: 0 0 5px #4caf50; }
-        .country-flag { width: 25px; border-radius: 3px; }
+        /* Ajuste para a bandeira ficar abaixo do ID */
+        .country-flag { width: 25px; border-radius: 3px; display: block; margin: 5px auto 0 auto; }
 
         /* --- PROFILE --- */
         .profile-pic-placeholder img {
@@ -215,10 +215,8 @@
         </div>
 
         <div class="header-widget">
-            <div class="clock-display" id="clock">00:00 AM</div>
             <div class="date-display">
-                <div id="day-name" style="color: var(--main-pink); font-weight: bold; font-size: 1.2rem;">...</div>
-                <div id="date-full" style="color: #bbb; font-size: 0.8rem;">...</div>
+                <div id="date-full" style="color: #bbb; font-size: 0.8rem; margin-top: 10px;">...</div>
             </div>
         </div>
 
@@ -227,13 +225,15 @@
                 <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil">
             </div>
             <h2 style="color: #555; margin: 10px 0 5px 0;">Lita</h2>
-            <p style="color: #888; margin: 0;">ID: 181818</p>
+            
+            <p style="color: #888; margin: 0;">
+                ID: 181818
+                <img src="https://flagsapi.com/BR/flat/64.png" alt="Brasil" class="country-flag">
+            </p>
             
             <div class="online-status-container">
                 <div class="status-dot"></div>
-                <span style="color: #666; font-size: 0.9rem;">On-line</span>
-                <img src="https://flagsapi.com/CL/flat/64.png" alt="Chile" class="country-flag">
-            </div>
+                </div>
 
             <img src="https://i.imgur.com/B8NvrFs.gif" style="width: 150px; margin: 10px 0;">
         </div>
@@ -281,7 +281,7 @@
             <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
                 Soy tranquila, sensible y me gustan los espacios que transmiten calma. Disfruto los detalles simples.
                 <br><br>
-                Lo que más amo son las cosas simples que te hacen sentir mucho. Momentos que te llenan de calma o felicidad.
+                Lo que más amo son las coisas simples que te fazem sentir muito. Momentos que te llenan de calma o felicidad.
             </p>
         </div>
     </div>
@@ -315,9 +315,7 @@
 
         function updateTime() {
             const now = new Date();
-            document.getElementById('clock').textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-            const day = now.toLocaleDateString('pt-BR', { weekday: 'long' });
-            document.getElementById('day-name').textContent = day.charAt(0).toUpperCase() + day.slice(1);
+            // Mantendo a lógica apenas para a data completa
             document.getElementById('date-full').textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
         }
         setInterval(updateTime, 1000); updateTime();
