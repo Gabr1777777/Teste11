@@ -1,129 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xatspace Design</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        :root {
+            --main-pink: #FFD6E7;
+            --soft-blue: #E0F7FA;
+            --text-color: #555;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0faff;
+            overflow-x: hidden;
+            cursor: none;
+            user-select: none;
+        }
+
+        /* --- CURSOR --- */
+        .cursor-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--main-pink);
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px white;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- SPLASH SCREEN --- */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .splash-content { text-align: center; }
+        .splash-gif { width: 150px; }
+        #enter-btn {
+            background: var(--main-pink);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .main-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid white;
+        }
+
+        /* --- HEADER & CLOCK --- */
+        .header-widget { margin-bottom: 20px; }
+        .clock-display { font-size: 2rem; font-weight: bold; color: var(--text-color); }
+
+        /* --- PROFILE --- */
+        .profile-pic-placeholder img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- APPS GRID --- */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .app-icon {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .app-icon:hover { transform: scale(1.05); }
+        .gif-widget { width: 100%; border-radius: 15px; }
+
+        /* --- PLAYER --- */
+        .music-player {
+            background: white;
+            padding: 15px;
+            border-radius: 25px;
+            margin-top: 20px;
+        }
+
+        .equalizer-cover { display: flex; justify-content: center; gap: 3px; height: 20px; margin-bottom: 10px; }
+        .eq-bar { width: 4px; background: var(--main-pink); }
+        .playing .eq-bar { animation: eq 0.8s infinite ease-in-out alternate; }
+        @keyframes eq { from { height: 5px; } to { height: 20px; } }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-active { display: flex; }
+        .modal-box { background: white; padding: 25px; border-radius: 20px; width: 80%; max-width: 400px; position: relative; }
+        .modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; }
+
+    </style>
+</head>
 <body>
+
     <div class="cursor-dot" id="cursor-dot"></div>
 
     <div id="splash-screen">
         <div class="splash-content">
-            <img src="https://i.imgur.com/C46Hhk0.gif" alt="Bienvenida" class="splash-gif">
+            <img src="https://i.imgur.com/C46Hhk0.gif" class="splash-gif">
             <br>
             <button id="enter-btn">Ingresar</button>
         </div>
     </div>
 
-    <div class="kawaii-clouds">
-        <div class="cloud c1"></div>
-        <div class="cloud c2"></div>
-        <div class="cloud c3"></div>
-        <div class="cloud c4"></div>
-        <div class="cloud c5"></div>
-    </div>
-
     <div class="main-container">
-        
-        <div class="cinna-floating-container">
-            <svg class="cinna-svg" viewBox="0 0 200 150">
-                <ellipse cx="40" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(-20 40 60)"></ellipse>
-                <ellipse cx="160" cy="60" rx="40" ry="25" fill="#FFFFFF" transform="rotate(20 160 60)"></ellipse>
-                <ellipse cx="100" cy="80" rx="70" ry="50" fill="#FFFFFF"></ellipse>
-                <circle cx="75" cy="80" r="5" fill="#4DD0E1"></circle>
-                <circle cx="125" cy="80" r="5" fill="#4DD0E1"></circle>
-                <ellipse cx="65" cy="90" rx="8" ry="5" fill="#FFD6E7" opacity="0.6"></ellipse>
-                <ellipse cx="135" cy="90" rx="8" ry="5" fill="#FFD6E7" opacity="0.6"></ellipse>
-                <path d="M90 90 Q100 98 110 90" stroke="#4DD0E1" stroke-width="3" fill="none" stroke-linecap="round"></path>
-            </svg>
-        </div>
-
         <div class="header-widget">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <svg width="40" height="30" viewBox="0 0 100 60">
-                    <path d="M50 30 L20 10 Q10 5 10 20 Q10 35 20 30 L50 30 L80 30 Q90 35 90 20 Q90 5 80 10 Z" fill="#FFD6E7" stroke="#FFB7D5" stroke-width="3"></path>
-                    <circle cx="50" cy="30" r="8" fill="#FFFFFF"></circle>
-                </svg>
-                <div class="clock-display" id="clock">00:00 AM</div>
-            </div>
-            <div class="date-display">
-                <div id="day-name" style="font-size: 1.2rem; color: #FFB7D5; font-weight: bold;">Cargando...</div>
-                <div id="date-full" style="color: #bbb; font-size: 0.9rem;">...</div>
-            </div>
+            <div class="clock-display" id="clock">00:00 AM</div>
+            <div id="day-name" style="color: #FFB7D5; font-weight: bold;">...</div>
+            <div id="date-full" style="color: #bbb; font-size: 0.8rem;">...</div>
         </div>
 
         <div class="profile-section">
             <div class="profile-pic-placeholder">
                 <img src="perfil.png" alt="Perfil">
             </div>
-            <h2 class="profile-name">Lita</h2>
-            <p class="profile-subtitle">ID: 181818</p>
-            <div class="online-status-container">
-                <div class="status-dot"></div>
-                <span class="status-text">En línea</span>
-                <img src="https://flagsapi.com/CL/flat/64.png" alt="Chile" class="country-flag">
-            </div>
-            <img src="https://i.imgur.com/B8NvrFs.gif" alt="Decor" style="width: 180px; margin: 15px 0;">
+            <h2 style="color: #555;">Lita</h2>
+            <p style="color: #888;">ID: 181818</p>
+            <img src="https://i.imgur.com/B8NvrFs.gif" style="width: 150px;">
         </div>
 
         <div class="apps-grid">
             <a href="javascript:void(0)" class="app-icon" onclick="openModal('modal-about')">
-                <svg class="app-svg" viewBox="0 0 100 100">
-                    <rect x="20" y="20" width="60" height="60" rx="15" fill="#FFD6E7"></rect>
-                    <path d="M35 40 L65 40 M35 60 L65 60" stroke="white" stroke-width="5" stroke-linecap="round"></path>
-                </svg>
-                <span class="text-bold">Sobre Mí</span>
+                <div style="font-weight: bold;">Sobre Mí</div>
             </a>
-            <div class="widget-container">
-                <img src="https://i.imgur.com/jruWl3C.gif" class="gif-widget" alt="Widget">
-            </div>
-            <div class="widget-container">
-                <img src="https://i.imgur.com/bLwLXNe.jpeg" class="gif-widget" alt="Widget">
-            </div>
-            <div class="widget-container">
-                <img src="https://i.imgur.com/1jP5LaC.gif" class="gif-widget" alt="Widget">
+            <div class="app-icon">
+                <img src="https://i.imgur.com/jruWl3C.gif" class="gif-widget">
             </div>
         </div>
 
         <div class="music-player">
-            <audio id="audio-player"></audio>
             <div class="equalizer-cover paused" id="equalizer">
-                <div class="eq-bar"></div><div class="eq-bar"></div>
-                <div class="eq-bar"></div><div class="eq-bar"></div>
+                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
             </div>
-            <div class="track-info">
-                <div class="track-title" id="track-title">Cargando...</div>
-                <div class="text-sm" id="track-artist">...</div>
-                <div class="volume-container">
-                    <span style="font-size: 12px;">🔊</span>
-                    <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5">
-                </div>
-            </div>
+            <div id="track-title" style="font-weight: bold;">Cargando...</div>
+            <div id="track-artist" style="font-size: 0.8rem; color: #888;">...</div>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" style="width: 100px; margin: 10px 0;">
             <div class="controls">
-                <div class="control-btn" id="prev-btn">⏮</div>
-                <div class="control-btn" id="play-btn">▶</div>
-                <div class="control-btn" id="next-btn">⏭</div>
+                <span id="prev-btn" style="cursor:pointer">⏮</span>
+                <span id="play-btn" style="cursor:pointer; margin: 0 15px; font-size: 1.5rem;">▶</span>
+                <span id="next-btn" style="cursor:pointer">⏭</span>
             </div>
+            <audio id="audio-player"></audio>
         </div>
-
-        <div class="footer-copyright">©2026 Eam96 Xatspace Design</div>
     </div>
 
     <div id="modal-about" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
-            <h2 style="color: #555; margin-bottom: 10px;">✨ Sobre Mí ✨</h2>
-            <img src="https://media.tenor.com/d_F0q10yKqEAAAAi/cinnamoroll.gif" style="width: 80px; margin-bottom: 10px;">
-            <p style="color: #888; font-size: 0.9rem; line-height: 1.5;">
-                Soy tranquila, sensible y me gustan los espacios que transmiten calma. 
-                Disfruto los detalles simples que llenan el corazón.
-            </p>
+            <h3>✨ Sobre Mí ✨</h3>
+            <p>Soy tranquila, sensible y me gustan los espacios que transmiten calma.</p>
         </div>
     </div>
 
     <script>
-        // --- CURSOR ---
         const cursor = document.getElementById("cursor-dot");
         document.addEventListener("mousemove", (e) => {
             cursor.style.left = e.clientX + "px";
             cursor.style.top = e.clientY + "px";
         });
 
-        // --- SPLASH & START ---
         document.getElementById("enter-btn").addEventListener("click", () => {
             document.getElementById("splash-screen").style.opacity = "0";
             setTimeout(() => {
@@ -132,81 +212,48 @@
             }, 500);
         });
 
-        // --- RELÓGIO ---
-        function startClock() {
-            const update = () => {
-                const now = new Date();
-                document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-                document.getElementById('day-name').textContent = now.toLocaleDateString('es-ES', { weekday: 'long' }).replace(/^\w/, c => c.toUpperCase());
-                document.getElementById('date-full').textContent = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-            };
-            setInterval(update, 1000);
-            update();
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('day-name').textContent = now.toLocaleDateString('es-ES', { weekday: 'long' });
+            document.getElementById('date-full').textContent = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
         }
-        startClock();
+        setInterval(updateTime, 1000); updateTime();
 
-        // --- PLAYER DE MÚSICA ---
         const playlist = [
             { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
-            { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
-            { title: "Birds of a Feather", artist: "Billie Eilish", file: "cancion3.mp3" },
-            { title: "Lovely", artist: "Billie Eilish", file: "cancion4.mp3" }
+            { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" }
         ];
-
-        let trackIdx = 0;
+        let idx = 0;
         const audio = document.getElementById('audio-player');
         const playBtn = document.getElementById('play-btn');
-        const eq = document.getElementById('equalizer');
 
-        function loadTrack(idx) {
-            const t = playlist[idx];
-            audio.src = t.file;
-            document.getElementById('track-title').textContent = t.title;
-            document.getElementById('track-artist').textContent = t.artist;
+        function load(i) {
+            audio.src = playlist[i].file;
+            document.getElementById('track-title').textContent = playlist[i].title;
+            document.getElementById('track-artist').textContent = playlist[i].artist;
         }
-
-        function playTrack() {
+        function playTrack() { 
             audio.play().then(() => {
                 playBtn.textContent = '⏸';
-                eq.classList.replace('paused', 'playing');
+                document.getElementById('equalizer').classList.add('playing');
             }).catch(() => {});
         }
 
         playBtn.addEventListener('click', () => {
-            if (audio.paused) playTrack();
-            else {
-                audio.pause();
-                playBtn.textContent = '▶';
-                eq.classList.replace('playing', 'paused');
-            }
+            if(audio.paused) playTrack();
+            else { audio.pause(); playBtn.textContent = '▶'; document.getElementById('equalizer').classList.remove('playing'); }
         });
 
-        document.getElementById('next-btn').addEventListener('click', () => {
-            trackIdx = (trackIdx + 1) % playlist.length;
-            loadTrack(trackIdx);
-            playTrack();
-        });
+        document.getElementById('next-btn').addEventListener('click', () => { idx = (idx+1)%playlist.length; load(idx); playTrack(); });
+        document.getElementById('prev-btn').addEventListener('click', () => { idx = (idx-1+playlist.length)%playlist.length; load(idx); playTrack(); });
+        
+        load(idx);
 
-        document.getElementById('prev-btn').addEventListener('click', () => {
-            trackIdx = (trackIdx - 1 + playlist.length) % playlist.length;
-            loadTrack(trackIdx);
-            playTrack();
-        });
-
-        document.getElementById('volume-slider').addEventListener('input', (e) => audio.volume = e.target.value);
-        loadTrack(trackIdx);
-
-        // --- MODAL ---
         function openModal(id) { document.getElementById(id).classList.add('modal-active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('modal-active'); }
 
-        // --- SEGURANÇA ---
         document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            const forbidden = ['F12', 'u', 'I', 'J'];
-            if (forbidden.includes(e.key) || (e.ctrlKey && forbidden.includes(e.key.toLowerCase()))) {
-                if (e.ctrlKey || e.key === 'F12') e.preventDefault();
-            }
-        });
     </script>
 </body>
+</html>
