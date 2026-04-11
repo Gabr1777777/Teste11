@@ -16,7 +16,13 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0faff;
+            /* ALTERAÇÃO RIGOROSA: Substituição do fundo por GIF */
+            background-image: url('https://i.imgur.com/GOaevbT.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            /* -------------------------------------------------- */
             overflow-x: hidden;
             cursor: none;
             user-select: none;
@@ -46,29 +52,7 @@
             to { opacity: 0; transform: translateY(20px) scale(0.5); }
         }
 
-        /* --- NUVENS --- */
-        .kawaii-clouds { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-        .cloud {
-            position: absolute;
-            background: white;
-            width: 100px;
-            height: 40px;
-            border-radius: 50px;
-            opacity: 0.6;
-            animation: floatClouds 20s linear infinite;
-        }
-        .cloud::after, .cloud::before {
-            content: '';
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-        }
-        .cloud::after { width: 50px; height: 50px; top: -25px; left: 15px; }
-        .cloud::before { width: 40px; height: 40px; top: -15px; left: 45px; }
-        @keyframes floatClouds {
-            from { left: -150px; }
-            to { left: 110vw; }
-        }
+        /* REMOVIDO: Estilos das nuvens CSS antiga */
 
         /* --- SPLASH SCREEN --- */
         #splash-screen {
@@ -115,17 +99,8 @@
         /* --- HEADER --- */
         .date-display { margin-bottom: 20px; }
 
-        /* --- STATUS & BANDEIRA --- */
-        .online-status-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin: 10px 0;
-        }
-        .status-dot { width: 10px; height: 10px; background: #4caf50; border-radius: 50%; box-shadow: 0 0 5px #4caf50; }
-        /* Ajuste para a bandeira ficar abaixo do ID */
-        .country-flag { width: 25px; border-radius: 3px; display: block; margin: 5px auto 0 auto; }
+        /* --- BANDEIRA --- */
+        .country-flag { width: 25px; border-radius: 3px; display: block; margin: 8px auto 0 auto; }
 
         /* --- PROFILE --- */
         .profile-pic-placeholder img {
@@ -178,6 +153,7 @@
         }
         .modal-active { display: flex; }
         .modal-box { background: white; padding: 25px; border-radius: 20px; width: 80%; max-width: 400px; position: relative; text-align: center; }
+        .modal-box p { word-wrap: break-word; } /* Adicionado para garantir que o texto não quebre o modal */
         .modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; }
         .footer-copyright { margin-top: 20px; font-size: 0.7rem; color: #999; }
     </style>
@@ -185,12 +161,6 @@
 <body>
 
     <div class="cursor-dot" id="cursor-dot"></div>
-
-    <div class="kawaii-clouds">
-        <div class="cloud" style="top: 10%; animation-delay: 0s;"></div>
-        <div class="cloud" style="top: 40%; animation-delay: 7s;"></div>
-        <div class="cloud" style="top: 70%; animation-delay: 12s;"></div>
-    </div>
 
     <div id="splash-screen">
         <div class="splash-content">
@@ -230,12 +200,8 @@
                 ID: 181818
                 <img src="https://flagsapi.com/BR/flat/64.png" alt="Brasil" class="country-flag">
             </p>
-            
-            <div class="online-status-container">
-                <div class="status-dot"></div>
-                </div>
 
-            <img src="https://i.imgur.com/B8NvrFs.gif" style="width: 150px; margin: 10px 0;">
+            <img src="https://i.imgur.com/B8NvrFs.gif" style="width: 150px; margin: 15px 0;">
         </div>
 
         <div class="apps-grid">
@@ -315,7 +281,6 @@
 
         function updateTime() {
             const now = new Date();
-            // Mantendo a lógica apenas para a data completa
             document.getElementById('date-full').textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
         }
         setInterval(updateTime, 1000); updateTime();
