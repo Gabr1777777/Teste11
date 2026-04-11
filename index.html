@@ -214,9 +214,10 @@
 
         function updateTime() {
             const now = new Date();
-            document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-            document.getElementById('day-name').textContent = now.toLocaleDateString('es-ES', { weekday: 'long' });
-            document.getElementById('date-full').textContent = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            // Alterado para 'pt-BR'
+            document.getElementById('clock').textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('day-name').textContent = now.toLocaleDateString('pt-BR', { weekday: 'long' });
+            document.getElementById('date-full').textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
         }
         setInterval(updateTime, 1000); updateTime();
 
