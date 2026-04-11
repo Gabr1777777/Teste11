@@ -1,5 +1,4 @@
 <body>
-
     <div class="cursor-dot" id="cursor-dot"></div>
 
     <div id="splash-screen">
@@ -42,8 +41,8 @@
                 <div class="clock-display" id="clock">00:00 AM</div>
             </div>
             <div class="date-display">
-                <div id="day-name" style="font-size: 1.4rem; color: var(--main-pink);">...</div>
-                <div id="date-full" style="color: #bbb;">Carregando data...</div>
+                <div id="day-name" style="font-size: 1.2rem; color: #FFB7D5; font-weight: bold;">Cargando...</div>
+                <div id="date-full" style="color: #bbb; font-size: 0.9rem;">...</div>
             </div>
         </div>
 
@@ -58,7 +57,7 @@
                 <span class="status-text">En línea</span>
                 <img src="https://flagsapi.com/CL/flat/64.png" alt="Chile" class="country-flag">
             </div>
-            <img src="https://i.imgur.com/B8NvrFs.gif" alt="Decor" style="width: 200px; margin: 15px 0;">
+            <img src="https://i.imgur.com/B8NvrFs.gif" alt="Decor" style="width: 180px; margin: 15px 0;">
         </div>
 
         <div class="apps-grid">
@@ -70,13 +69,13 @@
                 <span class="text-bold">Sobre Mí</span>
             </a>
             <div class="widget-container">
-                <img src="https://i.imgur.com/jruWl3C.gif" class="gif-widget">
+                <img src="https://i.imgur.com/jruWl3C.gif" class="gif-widget" alt="Widget">
             </div>
             <div class="widget-container">
-                <img src="https://i.imgur.com/bLwLXNe.jpeg" class="gif-widget">
+                <img src="https://i.imgur.com/bLwLXNe.jpeg" class="gif-widget" alt="Widget">
             </div>
             <div class="widget-container">
-                <img src="https://i.imgur.com/1jP5LaC.gif" class="gif-widget">
+                <img src="https://i.imgur.com/1jP5LaC.gif" class="gif-widget" alt="Widget">
             </div>
         </div>
 
@@ -87,10 +86,10 @@
                 <div class="eq-bar"></div><div class="eq-bar"></div>
             </div>
             <div class="track-info">
-                <div class="track-title" id="track-title">Título</div>
-                <div class="text-sm" id="track-artist">Artista</div>
+                <div class="track-title" id="track-title">Cargando...</div>
+                <div class="text-sm" id="track-artist">...</div>
                 <div class="volume-container">
-                    <span>🔊</span>
+                    <span style="font-size: 12px;">🔊</span>
                     <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5">
                 </div>
             </div>
@@ -107,9 +106,9 @@
     <div id="modal-about" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
-            <h2 style="color: #555;">✨ Sobre Mí ✨</h2>
-            <img src="https://media.tenor.com/d_F0q10yKqEAAAAi/cinnamoroll.gif" style="width: 80px;">
-            <p style="color: #888; font-size: 0.9rem;">
+            <h2 style="color: #555; margin-bottom: 10px;">✨ Sobre Mí ✨</h2>
+            <img src="https://media.tenor.com/d_F0q10yKqEAAAAi/cinnamoroll.gif" style="width: 80px; margin-bottom: 10px;">
+            <p style="color: #888; font-size: 0.9rem; line-height: 1.5;">
                 Soy tranquila, sensible y me gustan los espacios que transmiten calma. 
                 Disfruto los detalles simples que llenan el corazón.
             </p>
@@ -117,33 +116,36 @@
     </div>
 
     <script>
-        // --- CURSOR E SPLASH ---
-        const cursorDot = document.getElementById("cursor-dot");
+        // --- CURSOR ---
+        const cursor = document.getElementById("cursor-dot");
         document.addEventListener("mousemove", (e) => {
-            cursorDot.style.left = e.clientX + "px";
-            cursorDot.style.top = e.clientY + "px";
+            cursor.style.left = e.clientX + "px";
+            cursor.style.top = e.clientY + "px";
         });
 
+        // --- SPLASH & START ---
         document.getElementById("enter-btn").addEventListener("click", () => {
-            document.getElementById("splash-screen").style.display = "none";
-            playMusic();
+            document.getElementById("splash-screen").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("splash-screen").style.display = "none";
+                playTrack();
+            }, 500);
         });
 
         // --- RELÓGIO ---
-        function updateClock() {
-            const now = new Date();
-            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-            const day = now.toLocaleDateString('es-ES', { weekday: 'long' });
-            const fullDate = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-            
-            document.getElementById('clock').textContent = time;
-            document.getElementById('day-name').textContent = day.charAt(0).toUpperCase() + day.slice(1);
-            document.getElementById('date-full').textContent = fullDate;
+        function startClock() {
+            const update = () => {
+                const now = new Date();
+                document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('day-name').textContent = now.toLocaleDateString('es-ES', { weekday: 'long' }).replace(/^\w/, c => c.toUpperCase());
+                document.getElementById('date-full').textContent = now.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            };
+            setInterval(update, 1000);
+            update();
         }
-        setInterval(updateClock, 1000);
-        updateClock();
+        startClock();
 
-        // --- PLAYER ---
+        // --- PLAYER DE MÚSICA ---
         const playlist = [
             { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
             { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
@@ -151,7 +153,7 @@
             { title: "Lovely", artist: "Billie Eilish", file: "cancion4.mp3" }
         ];
 
-        let currentIdx = 0;
+        let trackIdx = 0;
         const audio = document.getElementById('audio-player');
         const playBtn = document.getElementById('play-btn');
         const eq = document.getElementById('equalizer');
@@ -163,15 +165,15 @@
             document.getElementById('track-artist').textContent = t.artist;
         }
 
-        function playMusic() {
+        function playTrack() {
             audio.play().then(() => {
                 playBtn.textContent = '⏸';
                 eq.classList.replace('paused', 'playing');
-            }).catch(() => console.log("Aguardando clique"));
+            }).catch(() => {});
         }
 
         playBtn.addEventListener('click', () => {
-            if (audio.paused) playMusic();
+            if (audio.paused) playTrack();
             else {
                 audio.pause();
                 playBtn.textContent = '▶';
@@ -180,29 +182,30 @@
         });
 
         document.getElementById('next-btn').addEventListener('click', () => {
-            currentIdx = (currentIdx + 1) % playlist.length;
-            loadTrack(currentIdx);
-            playMusic();
+            trackIdx = (trackIdx + 1) % playlist.length;
+            loadTrack(trackIdx);
+            playTrack();
         });
 
         document.getElementById('prev-btn').addEventListener('click', () => {
-            currentIdx = (currentIdx - 1 + playlist.length) % playlist.length;
-            loadTrack(currentIdx);
-            playMusic();
+            trackIdx = (trackIdx - 1 + playlist.length) % playlist.length;
+            loadTrack(trackIdx);
+            playTrack();
         });
 
         document.getElementById('volume-slider').addEventListener('input', (e) => audio.volume = e.target.value);
-        loadTrack(currentIdx);
+        loadTrack(trackIdx);
 
-        // --- MODAIS ---
+        // --- MODAL ---
         function openModal(id) { document.getElementById(id).classList.add('modal-active'); }
         function closeModal(id) { document.getElementById(id).classList.remove('modal-active'); }
 
         // --- SEGURANÇA ---
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key.toLowerCase() === 'u')) {
-                e.preventDefault();
+            const forbidden = ['F12', 'u', 'I', 'J'];
+            if (forbidden.includes(e.key) || (e.ctrlKey && forbidden.includes(e.key.toLowerCase()))) {
+                if (e.ctrlKey || e.key === 'F12') e.preventDefault();
             }
         });
     </script>
