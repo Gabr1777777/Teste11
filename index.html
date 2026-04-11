@@ -1,398 +1,399 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xatspace Design</title>
-    <style>
-        /* --- ESTILOS GERAIS --- */
-        :root {
-            --main-pink: #FFD6E7;
-            --soft-blue: #E0F7FA;
-            --text-color: #555;
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xatspace Design</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        :root {
+            --main-pink: #FFD6E7;
+            --soft-blue: #E0F7FA;
+            --text-color: #555;
+        }
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-image: url('https://i.imgur.com/eSdvumd.gif');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-repeat: no-repeat;
-            overflow-x: hidden;
-            cursor: none;
-            user-select: none;
-        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://i.imgur.com/eSdvumd.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            overflow-x: hidden;
+            cursor: none;
+            user-select: none;
+        }
 
-        /* --- CURSOR & ESTRELAS --- */
-        .cursor-dot {
-            width: 10px;
-            height: 10px;
-            background: var(--main-pink);
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            box-shadow: 0 0 10px white;
-            transform: translate(-50%, -50%);
-        }
-        .star-particle {
-            position: fixed;
-            pointer-events: none;
-            font-size: 14px;
-            z-index: 9998;
-            animation: fadeOut 1s linear forwards;
-        }
-        @keyframes fadeOut {
-            from { opacity: 1; transform: translateY(0) scale(1); }
-            to { opacity: 0; transform: translateY(20px) scale(0.5); }
-        }
+        /* --- CURSOR & ESTRELAS --- */
+        .cursor-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--main-pink);
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 10px white;
+            transform: translate(-50%, -50%);
+        }
+        .star-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 14px;
+            z-index: 9998;
+            animation: fadeOut 1s linear forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(20px) scale(0.5); }
+        }
 
-        /* --- SPLASH SCREEN --- */
-        #splash-screen {
-            position: fixed;
-            inset: 0;
-            background: white;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s ease;
-        }
-        .splash-content { text-align: center; }
-        .splash-gif { width: 150px; }
-        #enter-btn {
-            background: var(--main-pink);
-            border: none;
-            padding: 10px 25px;
-            border-radius: 20px;
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 15px;
-        }
+        /* --- SPLASH SCREEN --- */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+        .splash-content { text-align: center; }
+        .splash-gif { width: 150px; }
+		/* src="https://i.imgur.com/x2GDP6g.gif" */
+        #enter-btn {
+            background: var(--main-pink);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
 
-        /* --- CONTAINER PRINCIPAL --- */
-        .main-container {
-            max-width: 600px;
-            margin: 50px auto;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 30px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-            border: 2px solid white;
-        }
+        /* --- CONTAINER PRINCIPAL --- */
+        .main-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid white;
+        }
 
-        /* REMOVIDO: Estilos do cinna-floating-container e cinna-svg */
+        /* REMOVIDO: Estilos do cinna-floating-container e cinna-svg */
 
-        /* --- BANDEIRA --- */
-        .country-flag { width: 25px; border-radius: 3px; display: block; margin: 8px auto 0 auto; }
+        /* --- BANDEIRA --- */
+        .country-flag { width: 25px; border-radius: 3px; display: block; margin: 8px auto 0 auto; }
 
-        /* --- PROFILE SECTION --- */
-        .profile-section {
-            background: rgba(255, 255, 255, 0.5);
-            padding: 20px;
-            border-radius: 25px;
-            margin-bottom: 20px;
-            /* Ajuste rigoroso de margem superior após remoção do SVG */
-            margin-top: 20px; 
-        }
-        .profile-pic-placeholder img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 5px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+        /* --- PROFILE SECTION --- */
+        .profile-section {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            /* Ajuste rigoroso de margem superior após remoção do SVG */
+            margin-top: 20px; 
+        }
+        .profile-pic-placeholder img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
 
-        /* --- APPS GRID --- */
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 20px 0;
-        }
-        
-        .time-date-widget {
-            grid-column: span 2; 
-            color: #000000;
-            font-weight: bold;
-            padding: 10px;
-            font-size: 0.9rem;
-        }
+        /* --- APPS GRID --- */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .time-date-widget {
+            grid-column: span 2; 
+            color: #000000;
+            font-weight: bold;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
 
-        .app-icon {
-            background: white;
-            padding: 15px;
-            border-radius: 20px;
-            text-decoration: none;
-            color: var(--text-color);
-            transition: 0.3s;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            min-height: 100px; 
-        }
-        .app-icon:hover { transform: scale(1.05); }
-        .gif-widget { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
-        .sobre-mim-img { width: 100%; height: 100%; object-fit: contain; border-radius: 15px; }
+        .app-icon {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            min-height: 100px; 
+        }
+        .app-icon:hover { transform: scale(1.05); }
+        .gif-widget { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+        .sobre-mim-img { width: 100%; height: 100%; object-fit: contain; border-radius: 15px; }
 
-        /* --- PLAYER --- */
-        .music-player {
-            background: white;
-            padding: 15px;
-            border-radius: 25px;
-            margin-top: 20px;
-        }
-        .equalizer-cover { display: flex; justify-content: center; gap: 3px; height: 20px; margin-bottom: 10px; }
-        .eq-bar { width: 4px; background: var(--main-pink); height: 5px; }
-        .playing .eq-bar { animation: eq 0.8s infinite ease-in-out alternate; }
-        @keyframes eq { from { height: 5px; } to { height: 20px; } }
+        /* --- PLAYER --- */
+        .music-player {
+            background: white;
+            padding: 15px;
+            border-radius: 25px;
+            margin-top: 20px;
+        }
+        .equalizer-cover { display: flex; justify-content: center; gap: 3px; height: 20px; margin-bottom: 10px; }
+        .eq-bar { width: 4px; background: var(--main-pink); height: 5px; }
+        .playing .eq-bar { animation: eq 0.8s infinite ease-in-out alternate; }
+        @keyframes eq { from { height: 5px; } to { height: 20px; } }
 
-        /* --- MODAIS --- */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.4);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            backdrop-filter: blur(5px);
-        }
-        .modal-active { display: flex; }
-        .modal-box { background: white; padding: 25px; border-radius: 20px; width: 85%; max-width: 400px; position: relative; text-align: center; }
-        .modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.2rem; font-weight: bold; }
-        
-        .gallery-container { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 15px; }
-        .gallery-img { width: 100%; height: 100%; object-fit: cover; }
-        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; padding: 10px; cursor: pointer; border-radius: 50%; }
-        .prev-gallery { left: 10px; }
-        .next-gallery { right: 10px; }
+        /* --- MODAIS --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+        .modal-active { display: flex; }
+        .modal-box { background: white; padding: 25px; border-radius: 20px; width: 85%; max-width: 400px; position: relative; text-align: center; }
+        .modal-close { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.2rem; font-weight: bold; }
+        
+        .gallery-container { position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 15px; }
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.8); border: none; padding: 10px; cursor: pointer; border-radius: 50%; }
+        .prev-gallery { left: 10px; }
+        .next-gallery { right: 10px; }
 
-        .footer-copyright { margin-top: 20px; font-size: 0.7rem; color: #999; }
-    </style>
+        .footer-copyright { margin-top: 20px; font-size: 0.7rem; color: #999; }
+    </style>
 </head>
 <body>
 
-    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
 
-    <div id="splash-screen">
-        <div class="splash-content">
-            <img src="https://i.imgur.com/x2GDP6g.gif" class="splash-gif">
-            <br>
-            <button id="enter-btn">ENTRAR</button>
-        </div>
-    </div>
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img src="https://i.imgur.com/x2GDP6g.gif" class="splash-gif">
+            <br>
+            <button id="enter-btn">ENTRAR</button>
+        </div>
+    </div>
 
-    <div class="main-container">
-        <div class="profile-section">
-            <div class="profile-pic-placeholder">
-                <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil">
-            </div>
-            <h2 style="color: #555; margin: 10px 0 5px 0;">Name</h2>
-            <p style="color: #888; margin: 0;">
-                ID: 123456
-                <img src="https://flagsapi.com/BR/flat/64.png" alt="Brasil" class="country-flag">
-            </p>
-            <img src="https://i.imgur.com/xeDEEso.gif style="width: 100px; margin: 10px 0;">
-        </div>
+    <div class="main-container">
+        <div class="profile-section">
+            <div class="profile-pic-placeholder">
+                <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil">
+            </div>
+            <h2 style="color: #555; margin: 10px 0 5px 0;">Name</h2>
+            <p style="color: #888; margin: 0;">
+                ID: 123456
+                <img src="https://flagsapi.com/BR/flat/64.png" alt="Brasil" class="country-flag">
+            </p>
+			            <img src="https://i.imgur.com/xeDEEso.gif" style="width: 120px; height: 120px; margin: 10px 0;">
+        </div>
 
-        <div class="apps-grid">
-            <div class="time-date-widget">
-                <div id="clock-display" style="font-size: 1.2rem;">00:00:00</div>
-                <div id="date-full">...</div>
-            </div>
+        <div class="apps-grid">
+            <div class="time-date-widget">
+                <div id="clock-display" style="font-size: 1.2rem;">00:00:00</div>
+                <div id="date-full">...</div>
+            </div>
 
-            <a class="app-icon" onclick="openModal('modal-about')">
-                <img src="https://i.imgur.com/ZkoL5We.png" class="sobre-mim-img" alt="Sobre Mim">
-            </a>
-            
-            <div class="app-icon" onclick="openModal('modal-gallery')">
-                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gif-widget">
-            </div>
-        </div>
+            <a class="app-icon" onclick="openModal('modal-about')">
+                <img src="https://i.imgur.com/ZkoL5We.png" class="sobre-mim-img" alt="Sobre Mim">
+            </a>
+            
+            <div class="app-icon" onclick="openModal('modal-gallery')">
+                <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gif-widget">
+            </div>
+        </div>
 
-        <div class="music-player">
-            <div class="equalizer-cover" id="equalizer">
-                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-            </div>
-            <div id="track-title" style="font-weight: bold;">Carregando...</div>
-            <div id="track-artist" style="font-size: 0.8rem; color: #888;">...</div>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" style="width: 100px; margin: 10px 0;">
-            <div class="controls">
-                <span id="prev-btn" style="cursor:pointer; font-size: 1.2rem;">⏮</span>
-                <span id="play-btn" style="cursor:pointer; margin: 0 15px; font-size: 1.5rem;">▶</span>
-                <span id="next-btn" style="cursor:pointer; font-size: 1.2rem;">⏭</span>
-            </div>
-            <audio id="audio-player"></audio>
-        </div>
+        <div class="music-player">
+            <div class="equalizer-cover" id="equalizer">
+                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            </div>
+            <div id="track-title" style="font-weight: bold;">Carregando...</div>
+            <div id="track-artist" style="font-size: 0.8rem; color: #888;">...</div>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" style="width: 100px; margin: 10px 0;">
+            <div class="controls">
+                <span id="prev-btn" style="cursor:pointer; font-size: 1.2rem;">⏮</span>
+                <span id="play-btn" style="cursor:pointer; margin: 0 15px; font-size: 1.5rem;">▶</span>
+                <span id="next-btn" style="cursor:pointer; font-size: 1.2rem;">⏭</span>
+            </div>
+            <audio id="audio-player"></audio>
+        </div>
 
-        <div class="footer-copyright">©2026 By:Gabr</div>
-    </div>
+        <div class="footer-copyright">©2026 By:Gabr</div>
+    </div>
 
-    <div id="modal-about" class="modal-overlay">
-        <div class="modal-box">
-            <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
-            <h3 style="color: var(--text-color);">✨ Sobre Mim ✨</h3>
-            <img src="https://i.imgur.com/8WljPtb.png" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px;">
-            <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
-                Soy tranquila, sensible y me gustan los espacios que transmiten calma. Disfruto los detalles simples.
-            </p>
-        </div>
-    </div>
+    <div id="modal-about" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
+            <h3 style="color: var(--text-color);">✨ Sobre Mim ✨</h3>
+            <img src="https://i.imgur.com/8WljPtb.png" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 10px;">
+            <p style="color: #666; font-size: 0.9rem; line-height: 1.6;">
+                Soy tranquila, sensible y me gustan los espacios que transmiten calma. Disfruto los detalles simples.
+            </p>
+        </div>
+    </div>
 
-    <div id="modal-gallery" class="modal-overlay">
-        <div class="modal-box">
-            <div class="modal-close" onclick="closeModal('modal-gallery')">✕</div>
-            <h3 style="color: var(--text-color);">🌸 Minha Galeria 🌸</h3>
-            <div class="gallery-container">
-                <button class="nav-btn prev-gallery" onclick="mudarSlide(-1)">❮</button>
-                <img id="gallery-img" src="" class="gallery-img">
-                <button class="nav-btn next-gallery" onclick="mudarSlide(1)">❯</button>
-            </div>
-            <p id="gallery-counter" style="font-size: 0.8rem; color: #888; margin-top: 10px;"></p>
-        </div>
-    </div>
+    <div id="modal-gallery" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-close" onclick="closeModal('modal-gallery')">✕</div>
+            <h3 style="color: var(--text-color);">🌸 Minha Galeria 🌸</h3>
+            <div class="gallery-container">
+                <button class="nav-btn prev-gallery" onclick="mudarSlide(-1)">❮</button>
+                <img id="gallery-img" src="" class="gallery-img">
+                <button class="nav-btn next-gallery" onclick="mudarSlide(1)">❯</button>
+            </div>
+            <p id="gallery-counter" style="font-size: 0.8rem; color: #888; margin-top: 10px;"></p>
+        </div>
+    </div>
 
-    <script>
-        const galeriaFotos = [
-            "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
-            "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
-            "https://i.imgur.com/0h6IQIZ.jpeg"
-        ];
-        let fotoAtual = 0;
+    <script>
+        const galeriaFotos = [
+            "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
+            "https://i.imgur.com/0h6IQIZ.jpeg", "https://i.imgur.com/0h6IQIZ.jpeg",
+            "https://i.imgur.com/0h6IQIZ.jpeg"
+        ];
+        let fotoAtual = 0;
 
-        function carregarSlide() {
-            const imgElem = document.getElementById('gallery-img');
-            if (imgElem) {
-                imgElem.src = galeriaFotos[fotoAtual];
-                document.getElementById('gallery-counter').textContent = `Foto ${fotoAtual + 1} de ${galeriaFotos.length}`;
-            }
-        }
+        function carregarSlide() {
+            const imgElem = document.getElementById('gallery-img');
+            if (imgElem) {
+                imgElem.src = galeriaFotos[fotoAtual];
+                document.getElementById('gallery-counter').textContent = `Foto ${fotoAtual + 1} de ${galeriaFotos.length}`;
+            }
+        }
 
-        function mudarSlide(direcao) {
-            fotoAtual += direcao;
-            if (fotoAtual >= galeriaFotos.length) fotoAtual = 0;
-            if (fotoAtual < 0) fotoAtual = galeriaFotos.length - 1;
-            carregarSlide();
-        }
-        carregarSlide();
+        function mudarSlide(direcao) {
+            fotoAtual += direcao;
+            if (fotoAtual >= galeriaFotos.length) fotoAtual = 0;
+            if (fotoAtual < 0) fotoAtual = galeriaFotos.length - 1;
+            carregarSlide();
+        }
+        carregarSlide();
 
-        function updateTime() {
-            const clockElem = document.getElementById('clock-display');
-            const dateElem = document.getElementById('date-full');
-            if (clockElem && dateElem) {
-                const now = new Date();
-                clockElem.textContent = now.toLocaleTimeString('pt-BR');
-                dateElem.textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-            }
-        }
-        setInterval(updateTime, 1000); updateTime();
+        function updateTime() {
+            const clockElem = document.getElementById('clock-display');
+            const dateElem = document.getElementById('date-full');
+            if (clockElem && dateElem) {
+                const now = new Date();
+                clockElem.textContent = now.toLocaleTimeString('pt-BR');
+                dateElem.textContent = now.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+        }
+        setInterval(updateTime, 1000); updateTime();
 
-        const cursor = document.getElementById("cursor-dot");
-        document.addEventListener("mousemove", (e) => {
-            if (cursor) {
-                cursor.style.left = e.clientX + "px";
-                cursor.style.top = e.clientY + "px";
-                if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
-            }
-        });
+        const cursor = document.getElementById("cursor-dot");
+        document.addEventListener("mousemove", (e) => {
+            if (cursor) {
+                cursor.style.left = e.clientX + "px";
+                cursor.style.top = e.clientY + "px";
+                if(Math.random() > 0.8) createStar(e.clientX, e.clientY);
+            }
+        });
 
-        function createStar(x, y) {
-            const star = document.createElement("div");
-            star.className = "star-particle";
-            star.innerHTML = "★";
-            star.style.left = x + "px";
-            star.style.top = y + "px";
-            star.style.color = ['#FFD6E7', '#E0F7FA', '#FFF9C4'][Math.floor(Math.random()*3)];
-            document.body.appendChild(star);
-            setTimeout(() => star.remove(), 1000);
-        }
+        function createStar(x, y) {
+            const star = document.createElement("div");
+            star.className = "star-particle";
+            star.innerHTML = "★";
+            star.style.left = x + "px";
+            star.style.top = y + "px";
+            star.style.color = ['#FFD6E7', '#E0F7FA', '#FFF9C4'][Math.floor(Math.random()*3)];
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 1000);
+        }
 
-        const enterBtn = document.getElementById("enter-btn");
-        const splashScreen = document.getElementById("splash-screen");
-        if (enterBtn && splashScreen) {
-            enterBtn.addEventListener("click", () => {
-                splashScreen.style.opacity = "0";
-                setTimeout(() => {
-                    splashScreen.style.display = "none";
-                    playTrack();
-                }, 500);
-            });
-        }
+        const enterBtn = document.getElementById("enter-btn");
+        const splashScreen = document.getElementById("splash-screen");
+        if (enterBtn && splashScreen) {
+            enterBtn.addEventListener("click", () => {
+                splashScreen.style.opacity = "0";
+                setTimeout(() => {
+                    splashScreen.style.display = "none";
+                    playTrack();
+                }, 500);
+            });
+        }
 
-        const playlist = [
-            { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
-            { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
-            { title: "Birds of a Feather", artist: "Billie Eilish", file: "cancion3.mp3" },
-            { title: "Lovely", artist: "Billie Eilish", file: "cancion4.mp3" }
-        ];
-        let idx = 0;
-        const audio = document.getElementById('audio-player');
-        const playBtn = document.getElementById('play-btn');
-        const equalizer = document.getElementById('equalizer');
+        const playlist = [
+            { title: "I Love You", artist: "Billie Eilish", file: "cancion1.mp3" },
+            { title: "BLUE", artist: "Billie Eilish", file: "cancion2.mp3" },
+            { title: "Birds of a Feather", artist: "Billie Eilish", file: "cancion3.mp3" },
+            { title: "Lovely", artist: "Billie Eilish", file: "cancion4.mp3" }
+        ];
+        let idx = 0;
+        const audio = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const equalizer = document.getElementById('equalizer');
 
-        function load(i) {
-            if (audio) {
-                audio.src = playlist[i].file;
-                document.getElementById('track-title').textContent = playlist[i].title;
-                document.getElementById('track-artist').textContent = playlist[i].artist;
-            }
-        }
-        function playTrack() { 
-            if (audio) {
-                audio.play().then(() => {
-                    if (playBtn) playBtn.textContent = '⏸';
-                    if (equalizer) equalizer.classList.add('playing');
-                }).catch(() => {});
-            }
-        }
+        function load(i) {
+            if (audio) {
+                audio.src = playlist[i].file;
+                document.getElementById('track-title').textContent = playlist[i].title;
+                document.getElementById('track-artist').textContent = playlist[i].artist;
+            }
+        }
+        function playTrack() { 
+            if (audio) {
+                audio.play().then(() => {
+                    if (playBtn) playBtn.textContent = '⏸';
+                    if (equalizer) equalizer.classList.add('playing');
+                }).catch(() => {});
+            }
+        }
 
-        if (playBtn) {
-            playBtn.addEventListener('click', () => {
-                if(!audio) return;
-                if(audio.paused) playTrack();
-                else { 
-                    audio.pause(); 
-                    playBtn.textContent = '▶'; 
-                    if (equalizer) equalizer.classList.remove('playing'); 
-                }
-            });
-        }
+        if (playBtn) {
+            playBtn.addEventListener('click', () => {
+                if(!audio) return;
+                if(audio.paused) playTrack();
+                else { 
+                    audio.pause();
+                    playBtn.textContent = '▶'; 
+                    if (equalizer) equalizer.classList.remove('playing'); 
+                }
+            });
+        }
 
-        const nextBtn = document.getElementById('next-btn');
-        const prevBtn = document.getElementById('prev-btn');
-        if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx+1)%playlist.length; load(idx); playTrack(); });
-        if (prevBtn) prevBtn.addEventListener('click', () => { idx = (idx-1+playlist.length)%playlist.length; load(idx); playTrack(); });
-        
-        const volumeSlider = document.getElementById('volume-slider');
-        if (volumeSlider) volumeSlider.addEventListener('input', (e) => { if(audio) audio.volume = e.target.value; });
-        
-        load(idx);
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx+1)%playlist.length; load(idx); playTrack(); });
+        if (prevBtn) prevBtn.addEventListener('click', () => { idx = (idx-1+playlist.length)%playlist.length; load(idx); playTrack(); });
+        
+        const volumeSlider = document.getElementById('volume-slider');
+        if (volumeSlider) volumeSlider.addEventListener('input', (e) => { if(audio) audio.volume = e.target.value; });
+        
+        load(idx);
 
-        function openModal(id) { 
-            const modal = document.getElementById(id);
-            if (modal) modal.classList.add('modal-active'); 
-        }
-        function closeModal(id) { 
-            const modal = document.getElementById(id);
-            if (modal) modal.classList.remove('modal-active'); 
-        }
+        function openModal(id) { 
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('modal-active'); 
+        }
+        function closeModal(id) { 
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('modal-active'); 
+        }
 
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
-                e.preventDefault();
-            }
-        });
-    </script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
 </body>
-</html>
+</html>```
